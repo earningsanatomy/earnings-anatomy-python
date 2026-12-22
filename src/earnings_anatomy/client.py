@@ -43,7 +43,7 @@ class EarningsAnatomyError(Exception):
 def _build_headers(api_key: Optional[str]) -> dict[str, str]:
     headers = {
         "Accept": "application/json",
-        "User-Agent": "earnings-anatomy-python/0.1.0",
+        "User-Agent": "earnings-anatomy-python/0.1.1",
     }
     if api_key:
         headers["X-API-Key"] = api_key
