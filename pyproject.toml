@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "earnings-anatomy"
+version = "0.1.0"
+description = "Official Python SDK for the Earnings Anatomy SEC 10-K/10-Q & Income Statement REST API."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Earnings Anatomy", email = "earningsanatomy@gmail.com" }]
+keywords = [
+    "sec",
+    "edgar",
+    "10-k",
+    "10-q",
+    "xbrl",
+    "income-statement",
+    "financial-data",
+    "earnings-anatomy",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "httpx>=0.24.0",
+]
+
+[project.urls]
+Homepage = "https://earningsanatomy.com"
+Repository = "https://github.com/earningsanatomy/earnings-anatomy-python"
+Documentation = "https://earningsanatomy.com/docs"
+"OpenAPI Spec" = "https://earningsanatomy.com/api/openapi.json"
+"Agent Reference" = "https://earningsanatomy.com/llms.txt"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/earnings_anatomy"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+asyncio_mode = "auto"
