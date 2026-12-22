@@ -23,6 +23,7 @@ class EarningsAnatomyError(Exception):
         code: str = "API_ERROR",
         request_id: Optional[str] = None,
         docs_url: Optional[str] = None,
+        pricing_url: Optional[str] = None,
         details: Optional[list[dict[str, Any]]] = None,
     ) -> None:
         super().__init__(message)
@@ -31,6 +32,7 @@ class EarningsAnatomyError(Exception):
         self.message = message
         self.request_id = request_id
         self.docs_url = docs_url
+        self.pricing_url = pricing_url
         self.details = details
 
     def __str__(self) -> str:
@@ -63,6 +65,7 @@ def _parse_response(resp: httpx.Response) -> Any:
                 code=str(err.get("code") or "API_ERROR"),
                 request_id=err.get("request_id") or resp.headers.get("x-request-id"),
                 docs_url=err.get("docs_url"),
+                pricing_url=err.get("pricing_url"),
                 details=err.get("details"),
             )
         detail = payload.get("detail") if isinstance(payload, dict) else resp.text
@@ -81,10 +84,12 @@ def _require_api_key(api_key: Optional[str]) -> None:
     if not api_key:
         raise EarningsAnatomyError(
             "An API key is required for this endpoint. Pass api_key=... or set "
-            "EARNINGS_ANATOMY_API_KEY (or use demo_latest_income_statement() / ea_demo_public_readonly for AAPL/GOOG/GOOGL/MSFT).",
+            "EARNINGS_ANATOMY_API_KEY (subscribe at https://earningsanatomy.com/pricing), "
+            "or use demo_latest_income_statement() / ea_demo_public_readonly for AAPL/GOOG/GOOGL/MSFT.",
             status_code=401,
             code="MISSING_API_KEY",
             docs_url="https://earningsanatomy.com/account/api-keys",
+            pricing_url="https://earningsanatomy.com/pricing",
         )
 
 
